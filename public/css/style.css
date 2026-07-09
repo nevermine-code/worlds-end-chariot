@@ -181,6 +181,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border: 1px solid var(--ink-dim);
   padding: 0.4rem 0.9rem;
   margin-bottom: 1.5rem;
+  animation: fadeInSlide 0.4s ease 0s both ;
 }
 .hero__kicker-dot {
   width: 8px; height: 8px;
@@ -197,6 +198,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   letter-spacing: -0.02em;
   margin: 0 0 1.5rem;
   text-transform: uppercase;
+  animation: fadeInSlide 0.8s ease ;
 }
 
 .hero__hl{
@@ -217,6 +219,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--ink);
   margin-bottom: 2rem;
   text-shadow: 1.5px 1.5px 0px #000000;
+  animation: fadeIn 0.6s ease 0.3s both;
 }
 .hero__jp {
   font-family: var(--jp);
@@ -229,6 +232,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   gap: 1rem;
   flex-wrap: wrap;
   margin-bottom: 3rem;
+  animation: fadeInSlide 0.6s ease 0.3s both ;
 }
 
 /* button */
@@ -313,6 +317,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-weight: 700;
   font-size: 1.5rem;
   color: var(--bg-2);
+  animation: fadeInSlide 0.6s ease 0.3s both ;
 }
 .section-head__title {
   font-family: var(--display);
@@ -322,6 +327,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   margin: 0;
   color: var(--bg-2);
   text-transform: uppercase;
+  animation: fadeInSlide 0.6s ease 0.4s both ;
 }
 .section-head__title-jp {
   font-family: var(--jp);
@@ -334,6 +340,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   height: 2px;
   background: var(--line-strong);
   width: 100%;
+  animation: fadeIn 0.6s ease 0.5s both ;
 }
 .section-head__sub {
   font-family: var(--mono);
@@ -341,14 +348,20 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--ink-mute);
   letter-spacing: 0.2em;
   white-space: nowrap;
+  animation: fadeInSlide 0.6s ease 0.7s both ;
+}
+
+#ticket-holders {
+  scroll-margin-top: 90px;
 }
 
 /* ---------- HOLDERS ---------- */
 .holders__intro {
   color: var(--ink-mute);
   max-width: 640px;
-  margin-block: 0 3rem;
+  margin-block: 0 1.5rem;
   font-size: 1.05rem;
+  animation: fadeIn 0.6s ease 0.6s both;
 }
 
 /*.ticket-grid {
@@ -380,6 +393,35 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   padding-bottom: 1rem;
 }
 
+@keyframes ticket-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInSlide {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.8);}
+  to   { opacity: 1; transform: scale(1);}
+}
+
+.anim-in{
+  animation: ticket-in .5s ease both;
+}
+.delay{
+  animation-delay: .25s;
+}
+.delay2{
+  animation-delay: .5s;
+}
 
 /* ----- TICKET CARD ----- */
 .ticket {
@@ -421,10 +463,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transform: translate(-4px, -4px);
   box-shadow: 8px 8px 0 var(--ticket-color);
 }
-@keyframes ticket-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+
 
 /* corner cuts */
 .ticket__cut {
@@ -933,6 +972,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 @media (max-width: 760px) {
   .nav__inner { height: 64px; }
+  .nav__brand-text { display: none; }
   .nav__brand-jp { display: none; }
   .nav__links { gap: 0; }
   .nav__link { padding: 0.5rem 0.65rem; font-size: 0.75rem; }
@@ -985,6 +1025,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   flex-direction: column;
   max-height: 78vh;            /* scrolls inside this */
   position: relative;
+  animation: fadeInSlide 0.6s ease 1s both ;
 }
 
 /* top status bar */
@@ -1479,4 +1520,186 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .mission-modal__body { padding: 1.25rem 1rem; }
   .mission-modal__meta { grid-template-columns: 1fr; }
   .mission-modal__message { font-size: 0.85rem; }
+}
+
+/* ============================================================
+   MUSIC PLAYER — minimal bottom-right control
+   ============================================================ */
+.music {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 90;            /* below modals (100) */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* ---------- floating button ---------- */
+.music__btn {
+  width: 56px;
+  height: 56px;
+  background: var(--lblue);
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--bg);
+  font-size: 1.25rem;
+  transition: transform .15s ease, box-shadow .15s ease;
+  /* angled corner cuts */
+  clip-path: polygon(
+    10px 0, 100% 0, 100% calc(100% - 10px),
+    calc(100% - 10px) 100%, 0 100%, 0 10px
+  );
+}
+.music__btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.music__btn:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+}
+
+/* ---------- expanded panel ---------- */
+.music__panel {
+  position: absolute;
+  bottom: 68px;
+  right: 0;
+  width: 280px;
+  background: var(--bg-3);
+  border: 2px solid var(--ink);
+  padding: 1rem;
+  transform: translateY(10px);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform .25s cubic-bezier(.4,1.4,.6,1), opacity .2s ease;
+  clip-path: polygon(
+    12px 0, 100% 0, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 0 100%, 0 12px
+  );
+}
+.music__panel.is-open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.music__panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed var(--line-strong);
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+.music__panel-label {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  color: var(--lblue);
+}
+.music__close {
+  width: 24px; height: 24px;
+  background: var(--bg2);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.music__close:hover {
+  background: var(--lblue);
+  border-color: var(--lblue);
+  color: var(--bg2);
+}
+
+.music__track {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 1rem;
+}
+.music__track-label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  color: var(--ink-mute);
+}
+.music__track-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-transform: uppercase;
+}
+
+/* ---------- volume row ---------- */
+.music__volume {
+  display: grid;
+  grid-template-columns: 22px 1fr 36px;
+  align-items: center;
+  gap: 0.75rem;
+}
+.music__vol-icon {
+  color: var(--lblue);
+  font-size: 1rem;
+  text-align: center;
+  transition: color .15s ease;
+}
+
+.music__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--bg-3);
+  border: 1px solid var(--line-strong);
+  outline: none;
+  cursor: pointer;
+}
+.music__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px; height: 10px;
+  background: var(--lblue);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+  border-radius: 3px;
+  top: -10px;
+}
+.music__slider::-moz-range-thumb {
+  width: 10px; height: 10px;
+  background: var(--lblue);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+  border-radius: 3px;
+  top: -10px;
+}
+.music__slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: var(--bg-2);
+}
+.music__slider::-moz-range-track {
+  height: 6px;
+  background: var(--bg-2);
+}
+
+.music__vol-val {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-align: right;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .music { bottom: 16px; right: 16px; }
+  .music__btn { width: 48px; height: 48px; font-size: 1.1rem; }
+  .music__panel { width: calc(100vw - 32px); max-width: 280px; }
 }

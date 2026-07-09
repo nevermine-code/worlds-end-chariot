@@ -63,6 +63,38 @@
     </aside>
   </div>
 
+  <!-- ============== MUSIC PLAYER ============== -->
+  <div class="music" id="musicPlayer">
+    <div class="music__panel" id="musicPanel" hidden>
+      <div class="music__panel-head">
+        <span class="music__panel-label">AUDIO CHANNEL</span>
+        <button class="music__close" id="musicClose" type="button" aria-label="Close panel">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="music__track">
+        <span class="music__track-label">NOW BROADCASTING</span>
+        <span class="music__track-name" id="musicTrack">CHARIOT · ENDLESS LOOP</span>
+      </div>
+
+      <div class="music__volume">
+        <i class="fa-solid fa-volume-high music__vol-icon" id="volIcon"></i>
+        <input type="range" class="music__slider" id="musicSlider" min="0" max="100" value="50" />
+        <span class="music__vol-val" id="musicVol">50</span>
+      </div>
+    </div>
+
+    <button class="music__btn" id="musicBtn" type="button" aria-label="Open audio controls">
+      <i class="fa-solid fa-volume-high music__icon"></i>
+    </button>
+  </div>
+
+  <!-- ============== BACKGROUND MUSIC ============== -->
+  <audio id="bgmAudio" loop preload="auto">
+    <source src="/audio/bgm.mp3" type="audio/mpeg">
+  </audio>
+
   <script src="/js/main.js"></script>
 </body>
 </html>

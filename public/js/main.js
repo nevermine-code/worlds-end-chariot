@@ -94,18 +94,35 @@
   
 
   // smooth-scroll for hash links
-  document.querySelectorAll('a[href^="#"]').forEach((a) => {
-    a.addEventListener('click', (e) => {
-      const href = a.getAttribute('href');
-      if (href.length > 1) {
-        const target = document.querySelector(href);
-        if (target) {
-          e.preventDefault();
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+  document.querySelectorAll('a[href*="#"], a[href="/"]').forEach((a) => {
+  a.addEventListener('click', (e) => {
+    const href = a.getAttribute('href');
+    if (!href) return;
+
+    const isHome = window.location.pathname === '/' || window.location.pathname === '/index';
+    const hashIdx = href.indexOf('#');
+
+    // --- 1) Plain "/#section" or "#section" while already on home → smooth scroll ---
+    if (hashIdx !== -1 && isHome) {
+      const hash = href.slice(hashIdx);
+      const target = hash === '#' ? document.body : document.querySelector(hash);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // update URL hash without jumping
+        history.replaceState(null, '', hash);
+        return;
       }
-    });
+    }
+
+    // --- 2) Plain "/" while already on home → smooth scroll to top ---
+    if ((href === '/' || href === '/#') && isHome) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
   });
+});
 
     /* ============================================================
     MISSIONS — tabs, modal, typewriter
@@ -399,4 +416,153 @@
   initMarquee();
 
 
+})();
+
+/* ============================================================
+   MUSIC PLAYER + UI CLICK SOUND
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* =========================================================
+   PART A — UI CLICK SOUND (loaded from /audio/click.mp3)
+   cloneNode() lets rapid clicks overlap without cutting off.
+   Returns the play() promise so callers can chain navigation.
+   ========================================================= */
+  const clickSound = new Audio('/audio/click.wav');
+  clickSound.preload = 'auto';
+  clickSound.volume = 0.5;          // fixed — not user-controlled
+
+  let lastClick = 0;
+
+  function playClick() {
+    const now = Date.now();
+    if (now - lastClick < 55) return Promise.resolve();   // throttle rapid clicks
+    lastClick = now;
+
+    try {
+      const s = clickSound.cloneNode();
+      s.volume = 0.5;
+      return s.play().catch(() => {});                    // ignore failures silently
+    } catch (e) {
+      return Promise.resolve();
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    // let modified clicks (Ctrl/Cmd/Shift/middle) open in a new tab normally
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+
+    /* ---- nav links: play sound, THEN navigate ---- */
+    const navLink = e.target.closest('a.nav__link');
+    if (navLink && navLink.href && navLink.target !== '_blank') {
+      e.preventDefault();                                 // stop the immediate navigation
+      playClick().then(() => {                            // wait for audio to actually start
+        window.location.href = navLink.href;              // then go
+      });
+      return;
+    }
+
+    /* ---- in-page clickables: just play the sound ---- */
+    const trigger = e.target.closest('.tab, .music__btn, .music__close, .ticket, .mission-card, .btn, .mission-modal__skip, .mission-modal__close');
+    if (trigger) playClick();
+  });
+
+  /* =========================================================
+     PART B — MUSIC PLAYER (panel toggle + volume only)
+     No play/pause button. Music autoplays on load.
+     ========================================================= */
+  const audio    = document.getElementById('bgmAudio');
+  const btn      = document.getElementById('musicBtn');
+  const panel    = document.getElementById('musicPanel');
+  const closeBtn = document.getElementById('musicClose');
+  const slider   = document.getElementById('musicSlider');
+  const volVal   = document.getElementById('musicVol');
+  const volIcon  = document.getElementById('volIcon');
+
+  if (!audio || !btn || !panel) return;
+
+  // ---- restore saved volume (or default 50)
+  let savedVol = null;
+  try { savedVol = localStorage.getItem('wec_volume'); } catch (e) {}
+  const startVol = savedVol !== null ? parseInt(savedVol, 10) : 50;
+  slider.value = startVol;
+  volVal.textContent = startVol;
+  audio.volume = Math.max(0, Math.min(1, startVol / 100));
+
+  // ---- panel open/close
+  function openPanel() {
+    panel.removeAttribute('hidden');
+    requestAnimationFrame(() => panel.classList.add('is-open'));
+  }
+  function closePanel() {
+    panel.classList.remove('is-open');
+    setTimeout(() => panel.setAttribute('hidden', ''), 250);
+  }
+  function togglePanel() {
+    const isOpen = panel.classList.contains('is-open');
+    isOpen ? closePanel() : openPanel();
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    togglePanel();
+  });
+
+  closeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    closePanel();
+  });
+
+  // close when clicking outside the music widget
+  document.addEventListener('click', (e) => {
+    if (!panel.classList.contains('is-open')) return;
+    if (e.target.closest('.music')) return;
+    closePanel();
+  });
+
+  // ---- volume icon swap (fa-volume-high / -low / -xmark)
+  function updateVolIcon(v) {
+    const cls = v === 0
+      ? 'fa-volume-xmark'
+      : v < 50
+        ? 'fa-volume-low'
+        : 'fa-volume-high';
+    volIcon.className = 'fa-solid ' + cls + ' music__vol-icon';
+  }
+  updateVolIcon(startVol);
+
+  // ---- volume slider
+  function applyVolume(v) {
+    audio.volume = Math.max(0, Math.min(1, v / 100));
+    volVal.textContent = v;
+    updateVolIcon(v);
+    try { localStorage.setItem('wec_volume', String(v)); } catch (e) {}
+  }
+  slider.addEventListener('input', () => applyVolume(parseInt(slider.value, 10)));
+
+  // ---- graceful handling of missing audio file
+  audio.addEventListener('error', () => {
+    btn.title = 'Audio file missing — drop bgm.mp3 into /public/audio';
+    btn.style.opacity = '0.5';
+  });
+
+  /* ---- autoplay handling (browser policy friendly) ---- */
+  function startOnFirstInteract() {
+    if (!audio.paused) return;
+    audio.play().catch(() => {});
+  }
+
+  function tryAutoplay() {
+    const p = audio.play();
+    if (p && typeof p.then === 'function') {
+      p.catch(() => {
+        // autoplay blocked — start on first interaction anywhere
+        document.addEventListener('click',     startOnFirstInteract, { once: true });
+        document.addEventListener('keydown',   startOnFirstInteract, { once: true });
+      });
+    }
+  }
+
+  tryAutoplay();
 })();
