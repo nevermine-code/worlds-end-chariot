@@ -4,7 +4,7 @@
     "code": "@karselline",
     "name": "Opal",
     "title": "The Conductor",
-    "image": "/images/ticket-holders/opal.png",
+    "image": "/images/ticket-holders/Opal.png",
     "color": "#00D4FF",
     "stats": {
       "insight": null,
@@ -12,7 +12,7 @@
       "might": null,
       "dexterity": null
     },
-    "description": "The Conductor of the World’s End Chariot Company. She is the sole staff of the train, aided by an AI called Auriga."
+    "description": "The Conductor of the World's End Chariot Company. She is the sole staff of the train, aided by an AI called Auriga."
   },
   {
     "id": "P1",
