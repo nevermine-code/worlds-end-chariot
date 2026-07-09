@@ -1,0 +1,149 @@
+<%- include('partials/header', { active: 'missions', title: 'Missions' }) %>
+
+<section class="dispatch">
+  <div class="container">
+
+    <header class="section-head">
+      <span class="section-head__num">03</span>
+      <h2 class="section-head__title">
+        MISSIONS <span class="section-head__title-jp">任務</span>
+      </h2>
+      <span class="section-head__bar"></span>
+      <span class="section-head__sub">TAP A TRANSMISSION TO INSPECT</span>
+    </header>
+
+    <div class="dispatch__board">
+
+      <!-- Top status bar -->
+      <div class="dispatch__bar">
+        <div class="dispatch__bar-left">
+          <span class="dispatch__dot"></span>
+          <span class="dispatch__bar-text">CHARIOT RELAY · INCOMING TRANSMISSIONS</span>
+        </div>
+        <span class="dispatch__bar-meta">v.04 / ARCHIVE</span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab is-active" data-tab="incomplete" type="button">
+          <span class="tab__dot"></span>
+          <span class="tab__label">INCOMPLETE</span>
+          <span class="tab__count" id="count-incomplete">00</span>
+        </button>
+        <button class="tab" data-tab="completed" type="button">
+          <span class="tab__check">✓</span>
+          <span class="tab__label">COMPLETED</span>
+          <span class="tab__count" id="count-completed">00</span>
+        </button>
+      </div>
+
+      <!-- Scrollable list (scrollbar hidden) -->
+      <div class="dispatch__list" id="dispatchList">
+        <% missions.forEach((m) => { %>
+          <button
+            class="mission-card"
+            data-status="<%= m.status %>"
+            data-mission='<%= JSON.stringify(m) %>'
+            type="button"
+            aria-label="Open mission <%= m.name %>"
+          >
+            <span class="mission-card__cut mission-card__cut--tl"></span>
+            <span class="mission-card__cut mission-card__cut--br"></span>
+
+            <div class="mission-card__play" aria-hidden="true">
+              <span class="mission-card__play-icon">▶</span>
+              <span class="mission-card__play-rec"></span>
+            </div>
+
+            <div class="mission-card__info">
+              <span class="mission-card__id">MSG #<%= String(m.id).padStart(3, '0') %></span>
+              <h3 class="mission-card__name"><%= m.name %></h3>
+              <span class="mission-card__sender">
+                FROM <%= m.sender %><%= m.location ? ' · ' + m.location : '' %>
+              </span>
+            </div>
+
+            <div class="mission-card__meta">
+              <span class="mission-card__date"><%= m.date %></span>
+              <span class="mission-card__threat threat--<%= m.threat.toLowerCase() %>">
+                THREAT · <%= m.threat.toUpperCase() %>
+              </span>
+            </div>
+          </button>
+        <% }) %>
+
+        <div class="dispatch__empty" data-empty hidden>
+          <span>— NO TRANSMISSIONS IN THIS CHANNEL —</span>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="dispatch__foot">
+        <span>END OF LOG</span>
+        <span class="dispatch__foot-pulse">● REC</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============== MISSION MODAL ============== -->
+<div class="mission-modal" id="missionModal" aria-hidden="true">
+  <div class="mission-modal__overlay" data-close></div>
+
+  <div class="mission-modal__card" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button class="mission-modal__close" data-close aria-label="Close">✕</button>
+
+    <!-- "Now playing" bar -->
+    <div class="mission-modal__bar">
+      <div class="mission-modal__bar-left">
+        <span class="mission-modal__triangle">▶</span>
+        <span class="mission-modal__now">NOW PLAYING</span>
+      </div>
+      <div class="mission-modal__bar-right">
+        <button class="mission-modal__skip" id="skipBtn" type="button">SKIP ▸▸</button>
+        <span class="mission-modal__time" id="modalTime">00:00</span>
+      </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="mission-modal__progress">
+      <span class="mission-modal__progress-fill" id="progressFill"></span>
+    </div>
+
+    <div class="mission-modal__body">
+
+      <header class="mission-modal__header">
+        <span class="mission-modal__id" id="modalId">MSG #000</span>
+        <h2 class="mission-modal__name" id="modalName">—</h2>
+        <span class="mission-modal__sender" id="modalSender">—</span>
+      </header>
+
+      <div class="mission-modal__message" id="modalMessage"></div>
+
+      <div class="mission-modal__end" id="modalEnd">— END OF TRANSMISSION —</div>
+
+      <footer class="mission-modal__meta">
+        <div class="meta-cell">
+          <span class="meta-cell__label">DATE</span>
+          <span class="meta-cell__value" id="modalDate">—</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-cell__label">DURATION</span>
+          <span class="meta-cell__value" id="modalDuration">—</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-cell__label">PLAYERS NEEDED</span>
+          <span class="meta-cell__value" id="modalPlayers">—</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-cell__label">THREAT LEVEL</span>
+          <span class="meta-cell__value threat-cell" id="modalThreat">—</span>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

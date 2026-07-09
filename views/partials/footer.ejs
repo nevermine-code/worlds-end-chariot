@@ -1,0 +1,68 @@
+  <!-- ============== FOOTER ============== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__col">
+        <span class="stamp">⛩ DNDJKT</span>
+        <p class="footer__note">A personal companion site for a Fabula Ultima TTJRPG session. Not affiliated with any commercial entity.</p>
+      </div>
+      <div class="footer__col footer__col--right">
+        <span class="footer__route">ROUTE — 終 / END</span>
+        <span class="footer__year">© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============== TICKET-HOLDER PANEL ============== -->
+  <div class="panel" id="holderPanel" aria-hidden="true">
+    <div class="panel__overlay" data-close></div>
+    <aside class="panel__sheet" role="dialog" aria-modal="true" aria-labelledby="panelName">
+      <button class="panel__close" data-close aria-label="Close">✕</button>
+
+      <div class="panel__ticket-strip">
+        <span class="panel__strip-id" id="panelId">P0</span>
+        <span class="panel__strip-code" id="panelCode">—</span>
+        <span class="panel__strip-route">CHARIOT ▸ DESTINATION UNKNOWN</span>
+      </div>
+
+      <div class="panel__body">
+        <div class="panel__portrait">
+          <img id="panelImg" src="" alt="" />
+          <div class="panel__portrait-tag" id="panelTitle">—</div>
+        </div>
+
+        <div class="panel__info">
+          <h2 class="panel__name" id="panelName">—</h2>
+          <p class="panel__jp" id="panelJp">—</p>
+
+          <div class="panel__stats">
+            <div class="stat">
+              <span class="stat__label">INSIGHT</span>
+              <span class="stat__bar"><span class="stat__fill" id="stat-insight"></span></span>
+              <span class="stat__value" id="val-insight">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">WILLPOWER</span>
+              <span class="stat__bar"><span class="stat__fill" id="stat-willpower"></span></span>
+              <span class="stat__value" id="val-willpower">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">MIGHT</span>
+              <span class="stat__bar"><span class="stat__fill" id="stat-might"></span></span>
+              <span class="stat__value" id="val-might">0</span>
+            </div>
+            <div class="stat">
+              <span class="stat__label">DEXTERITY</span>
+              <span class="stat__bar"><span class="stat__fill" id="stat-dexterity"></span></span>
+              <span class="stat__value" id="val-dexterity">0</span>
+            </div>
+          </div>
+
+          <p class="panel__desc" id="panelDesc">—</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

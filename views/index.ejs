@@ -1,0 +1,179 @@
+<%- include('partials/header', { active: 'home', title: null }) %>
+
+<!-- ============== HERO ============== -->
+<section class="hero">
+  <div class="hero__bg">
+    <img src="/images/hero-bg.jpg" alt="" />
+    <div class="hero__scanlines"></div>
+    <div class="hero__vignette"></div>
+  </div>
+
+  <div class="container hero__inner">
+    <span class="hero__kicker">
+      <span class="hero__kicker-dot"></span>
+      FABULA ULTIMA · TTJRPG INTERCONNECTED ONE SHOT
+    </span>
+
+    <h1 class="hero__title">
+      <span class="hero__line">WORLD'S END</span>
+      <div class="hero__hl"><span class="hero__line hero__line--accent">CHARIOT</span></div>
+    </h1>
+
+    <p class="hero__subtitle">
+      A ticket. A contract. A destination that has no name yet.
+      <br/>
+      <span class="hero__jp">終点のない汽車と、一つだけの願い。</span>
+    </p>
+
+    <div class="hero__cta">
+      <a href="#ticket-holders" class="btn btn--primary">
+        <span class="btn__corner btn__corner--tl"></span>
+        <span class="btn__corner btn__corner--tr"></span>
+        <span class="btn__corner btn__corner--bl"></span>
+        <span class="btn__corner btn__corner--br"></span>
+        BOARD THE TRAIN →
+      </a>
+      <a href="/missions" class="btn btn--ghost">
+        VIEW MISSIONS
+      </a>
+    </div>
+
+    <div class="hero__meta">
+      <div><span class="hero__meta-label">DEPARTURE</span><span class="hero__meta-val">20:00 / KEEP</span></div>
+      <div><span class="hero__meta-label">ROUTE</span><span class="hero__meta-val">UNKNOWN ▸ UNKNOWN</span></div>
+      <div><span class="hero__meta-label">PASSENGERS</span><span class="hero__meta-val">12 / X</span></div>
+    </div>
+  </div>
+
+  <div class="hero__marquee">
+    <div class="hero__marquee-track">
+      <span>✦ SIGN THE CONTRACT ✦ FULFILL THE MISSION ✦ CLAIM YOUR WISH ✦ BOARD NOW ✦ ALL ABOARD ✦ FINAL STOP: YOUR OWN DESIRE ✦ </span>
+      <span>✦ SIGN THE CONTRACT ✦ FULFILL THE MISSION ✦ CLAIM YOUR WISH ✦ BOARD NOW ✦ ALL ABOARD ✦ FINAL STOP: YOUR OWN DESIRE ✦ </span>
+    </div>
+  </div>
+</section>
+
+<!-- ============== TICKET HOLDERS ============== -->
+<section class="holders" id="ticket-holders">
+  <div class="container">
+    <header class="section-head">
+      <span class="section-head__num">01</span>
+      <h2 class="section-head__title">
+        TICKET HOLDERS <span class="section-head__title-jp">保持者</span>
+      </h2>
+      <span class="section-head__bar"></span>
+      <span class="section-head__sub">THE PASSENGERS OF THE WORLD'S END CHARIOT</span>
+    </header>
+
+    <p class="holders__intro">
+      Each bearer below has signed the Chariot's contract.
+      <br/>Tap a ticket to inspect.
+    </p>
+
+    <div class="ticket-strip">
+      <div class="ticket-strip__track">
+        <% ticketHolders.forEach((h, i) => { %>
+          <button
+            class="ticket"
+            style="--ticket-color: <%= h.color %>; --ticket-delay: <%= i * 80 %>ms;"
+            data-holder='<%= JSON.stringify(h) %>'
+            aria-label="Open ticket for <%= h.name %>">
+            <!-- perforation -->
+            <div class="ticket__perf ticket__perf--bottom"></div>
+
+            <!-- corner cut -->
+            <span class="ticket__cut ticket__cut--tl"></span>
+            <!-- <span class="ticket__cut ticket__cut--br"></span> -->
+
+            <!-- CREAM SECTION -->
+          <div class="ticket__top">
+            <div class="ticket__head">
+              <span class="ticket__id"><%= h.id %></span>
+              <span class="ticket__code"><%= h.code %></span>
+            </div>
+
+            <div class="ticket__portrait">
+                <img src="<%= h.image %>" alt="<%= h.name %>"
+                    onerror="this.style.display='none'; this.parentElement.classList.add('ticket__portrait--empty');" />
+                <span class="ticket__portrait-fallback">
+                  <%= h.name.split(' ').map(n => n[0]).join('') %>
+                </span>
+              </div>
+
+              <div class="ticket__body">
+                <span class="ticket__title"><%= h.title %></span>
+                <h3 class="ticket__name"><%= h.name %></h3>
+
+                <div class="ticket__stats">
+                  <span><b>IN</b> <%= h.stats.insight %></span>
+                  <span><b>WI</b> <%= h.stats.willpower %></span>
+                  <span><b>MG</b> <%= h.stats.might %></span>
+                  <span><b>DX</b> <%= h.stats.dexterity %></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BROWN FOOTER -->
+            <div class="ticket__foot">
+              <span class="ticket__stamp">INSPECT</span>
+              <span class="ticket__barcode"></span>
+            </div>
+          </button>
+       <% }) %>
+          
+       <% ticketHolders.forEach((h, i) => { %>
+          <button
+            class="ticket"
+            style="--ticket-color: <%= h.color %>; --ticket-delay: <%= i * 80 %>ms;"
+            data-holder='<%= JSON.stringify(h) %>'
+            aria-label="Open ticket for <%= h.name %>">
+            <!-- perforation -->
+            <div class="ticket__perf ticket__perf--bottom"></div>
+
+            <!-- corner cut -->
+            <span class="ticket__cut ticket__cut--tl"></span>
+            <!-- <span class="ticket__cut ticket__cut--br"></span> -->
+
+            <!-- CREAM SECTION -->
+          <div class="ticket__top">
+            <div class="ticket__head">
+              <span class="ticket__id"><%= h.id %></span>
+              <span class="ticket__code"><%= h.code %></span>
+            </div>
+
+            <div class="ticket__portrait">
+                <img src="<%= h.image %>" alt="<%= h.name %>"
+                    onerror="this.style.display='none'; this.parentElement.classList.add('ticket__portrait--empty');" />
+                <span class="ticket__portrait-fallback">
+                  <%= h.name.split(' ').map(n => n[0]).join('') %>
+                </span>
+              </div>
+
+              <div class="ticket__body">
+                <span class="ticket__title"><%= h.title %></span>
+                <h3 class="ticket__name"><%= h.name %></h3>
+
+                <div class="ticket__stats">
+                  <span><b>IN</b> <%= h.stats.insight %></span>
+                  <span><b>WI</b> <%= h.stats.willpower %></span>
+                  <span><b>MG</b> <%= h.stats.might %></span>
+                  <span><b>DX</b> <%= h.stats.dexterity %></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BROWN FOOTER -->
+            <div class="ticket__foot">
+              <span class="ticket__stamp">INSPECT</span>
+              <span class="ticket__barcode"></span>
+            </div>
+          </button>
+       <% }) %>
+
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

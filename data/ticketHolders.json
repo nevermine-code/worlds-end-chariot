@@ -1,0 +1,197 @@
+[
+  {
+    "id": "GM",
+    "code": "@karselline",
+    "name": "Opal",
+    "title": "The Conductor",
+    "image": "/images/ticket-holders/opal.png",
+    "color": "#00D4FF",
+    "stats": {
+      "insight": null,
+      "willpower": null,
+      "might": null,
+      "dexterity": null
+    },
+    "description": "The Conductor of the World’s End Chariot Company. She is the sole staff of the train, aided by an AI called Auriga."
+  },
+  {
+    "id": "P1",
+    "code": "@farrize",
+    "name": "Hanja Hae Jin",
+    "title": "The Runaway Heir",
+    "image": "/images/ticket-holders/hanja.png",
+    "color": "#A78BFA",
+    "stats": {
+      "insight": 10,
+      "willpower": 10,
+      "might": 6,
+      "dexterity": 6
+    },
+    "description": "Tall, charismatic, and deeply observant, Hanja is the son of an influential corporate executive, groomed from birth to inherit a powerful subsidiary. Yet beneath his neat exterior and sharp intellect lies a man suffocated by duty. Following the sudden loss of his mother and the cold rejection of his father, Hanja wished for nothing more than to escape his burdens and live freely. That desperate wish was answered when a mysterious light enveloped his hands, leaving behind a silver ticket—and opening the door to a world beyond his wildest imagination."
+  },
+  {
+    "id": "P2",
+    "code": "@rrhingo",
+    "name": "Solus Regilis Rex",
+    "title": "The Prince Beyond Mobius",
+    "image": "/images/ticket-holders/Solus.png",
+    "color": "#FF3366",
+    "stats": {
+      "insight": 10,
+      "willpower": 8,
+      "might": 8,
+      "dexterity": 6
+    },
+    "description": "A youthful, jet-black-haired prodigy of medium height, Prince Solus is a daring, impatient, and naive rebel who prefers crafting his own flawed weapons over royal steel. When the apocalyptic Voidborn siege pushed his empire to the brink, his father used his final magic to freeze their kingdom in time, thrusting Solus onto this train to escape. Now a exiled survivor, this determined prince journeys with a heavy promise: to grow strong enough to return, break the stasis, and reclaim his fallen home."
+  },
+  {
+    "id": "P3",
+    "code": "@redt56",
+    "name": "Myoko",
+    "title": "Psychoelectric Psyker",
+    "image": "images/ticket-holders/myoko.png",
+    "color": "#FFD60A",
+    "stats": {
+      "insight": 8,
+      "willpower": 10,
+      "might": 8,
+      "dexterity": 6
+    },
+    "description": "Thin, blonde, and erratic, Myoko is a brilliant researcher whose mind cracked while pioneering the Soul and Dark Networks for the Star Link Company. Now obsessed with locating a mythical 'Star Network' tunnel to the stars, she is driven by the 'Voice of Network'—a cosmic entity in her head that issues bizarre commands. Convinced the universe rewards her compliance and violently punishes her failures, Myoko frantically obeys these higher instructions at any cost, leaving onlookers to wonder if she is genuinely enlightened or completely unhinged."
+  },
+  {
+    "id": "P4",
+    "code": "@meolaalfarisy",
+    "name": "Connor Cogsworth",
+    "title": "The Clan's Rebuilder",
+    "image": "images/ticket-holders/Connor.png",
+    "color": "#6c3932",
+    "stats": {
+      "insight": 10,
+      "willpower": 8,
+      "might": 6,
+      "dexterity": 8
+    },
+    "description": "A calm, perfectionist young engineer with messy grey hair and technician goggles, Connor is the last hope of the Cogsworth clan. Armed with his family's heirloom and legendary 'Infusion' knowledge, he has left his famine-stricken homeland behind—determined to engineer a way to restore his dying people to their former glory."
+  },
+  {
+    "id": "P5",
+    "code": "@slidewee",
+    "name": "Prototype #3",
+    "title": "Escaped Weapon",
+    "image": "images/ticket-holders/prototype3.jpg",
+    "color": "#735790",
+    "stats": {
+      "insight": 6,
+      "willpower": 6,
+      "might": 10,
+      "dexterity": 10
+    },
+    "description": "A tall, paranoid fugitive with long dark hair and arms bound in a straightjacket, she is a genetically engineered super-soldier who escaped two decades of brutal corporate experimentation. Driven to near-madness by torture, she is hyper-vigilant and deeply distrustful of everyone—yet secretly yearns for the human connection she was always denied."
+  },
+  {
+    "id": "P6",
+    "code": "@blobiestbob",
+    "name": "Morreti Monroe",
+    "title": "The Obsessed Philologist",
+    "image": "images/ticket-holders/Morreti.png",
+    "color": "#7ddacd",
+    "stats": {
+      "insight": 10,
+      "willpower": 8,
+      "might": 6,
+      "dexterity": 8
+    },
+    "description": "A tall dark-skinned researcher in gold-rimmed formal attire, this elegant man is covered in glowing tattoos of an invented, cosmic language. Driven by a childhood memory of a star being consumed by the Void, he translates mysterious, alien voices into powerful runes written on his own flesh. Soft-spoken but fanatically obsessed with his research, he channels this forbidden magic to uncover what the Void truly is—and finally find his place in the universe."
+  },
+  {
+    "id": "P7",
+    "code": "@hasbee",
+    "name": "Ian Black",
+    "title": "The Unlicensed Prodigy",
+    "image": "images/ticket-holders/Ian.png",
+    "color": "#702440",
+    "stats": {
+      "insight": 8,
+      "willpower": 8,
+      "might": 10,
+      "dexterity": 6
+    },
+    "description": "A warm, perpetually smiling prodigy with dark hair and a monocle, Ian is a brilliant innovator who hides a fragile constitution beneath his cheerful, joking exterior. Rather than chasing personal glory, he dedicated his immense talents to becoming the practical force behind Yuna's revolutionary ideas. Willing to burn any bridge for her cause, Ian's bold defiance of the corporations eventually forced him to abandon his license and flee into the shadows."
+  },
+  {
+    "id": "P8",
+    "code": "@ares_dacat",
+    "name": "Rexton Willson",
+    "title": "A Sweet Lie",
+    "image": "images/ticket-holders/Rexton.png",
+    "color": "#96262b",
+    "stats": {
+      "insight": 8,
+      "willpower": 10,
+      "might": 6,
+      "dexterity": 8
+    },
+    "description": "A charismatic, red-streaked black-haired billionaire, Rex masks his trauma under the persona of a shallow, party-loving playboy running his family's corporation. In reality, he is the scarred survivor of horrific childhood abuse who secretly hunts for his missing, abusive father—seeking ultimate revenge for his shattered family."
+  },
+  {
+    "id": "P9",
+    "code": "@noinheim",
+    "name": "Hiroto Kagutsuchi",
+    "title": "Inquisitor On-Training",
+    "image": "images/ticket-holders/Hiroto.png",
+    "color": "#155896",
+    "stats": {
+      "insight": 10,
+      "willpower": 6,
+      "might": 6,
+      "dexterity": 10
+    },
+    "description": "A slender, spiky-haired teenager who perfectly balances immense potential with zero motivation. After a rival Yakuza family attacked his transport years ago, Hiroto was exiled to Arcanist Stellarae under the guise of training, flanked by his babysitter-bodyguards, Bishamon and Kisshoten. Now, the reluctant heir stands on the precipice of becoming an Inquisitor of Altair's Chosen. He just has one final, mandatory stop to make: the Train."
+  },
+  {
+    "id": "P10",
+    "code": "@nevermine",
+    "name": "Kanade",
+    "title": "Gyaru Travelling Swordswoman",
+    "image": "images/ticket-holders/Kanade.png",
+    "color": "#cd3f77",
+    "stats": {
+      "insight": 6,
+      "willpower": 8,
+      "might": 8,
+      "dexterity": 10
+    },
+    "description": "A tall, cheerful gyaru with striking heterochromatic eyes and rabbit-like ears, this unique swordswoman hides a disciplined soul beneath her airheaded exterior. Raised by a legendary swordmaster, a sudden family tragedy forced her to trade her carefree lifestyle for a year of grueling training. Now, she travels the world with her tachi in hand. Outwardly eccentric, she instantly transforms into a serious, archaic-speaking warrior in battle—driven to uncover the truth behind her past and prove she is a master in her own right."
+  },
+  {
+    "id": "P11",
+    "code": "@perpuru",
+    "name": "Umbra Volunis",
+    "title": "The Swift Scavenger",
+    "image": "images/ticket-holders/umbra.jpg",
+    "color": "#80a3ce",
+    "stats": {
+      "insight": 8,
+      "willpower": 8,
+      "might": 6,
+      "dexterity": 10
+    },
+    "description": "A lean, calculative survivor from the fringes of Caltaxia, Umbra wears a neon-striped assassin cowl and possesses hyper-fast, self-taught Magia Arts. After a mysterious hit squad slaughtered his scavenger fleet and his adoptive grandfather, Eevo, Umbra survived a brutal year alone in the desert wilderness. Armed with Eevo's final gifts—the deadly Venom Fang dagger and the protective Viper Tunic—he has boarded The World’s End Chariot with a singular, razor-sharp focus: track down the killers and exact his revenge."
+  },
+  {
+    "id": "P12",
+    "code": "@plantseed",
+    "name": "Rassad Hhopwet",
+    "title": "Alchemist of The Fallen",
+    "image": "images/ticket-holders/Rassad.png",
+    "color": "#c2c2c2",
+    "stats": {
+      "insight": 10,
+      "willpower": 8,
+      "might": 6,
+      "dexterity": 8
+    },
+    "description": "A short, rebellious Therian prodigy with purple-streaked ram horns who defected from the corporate elite to become a rogue desert doctor. While deeply compassionate, this analytical alchemist inspires fear by hunting and dissecting Voidspawns, distilling their essence into the potent medicinal vials at their side."
+  }
+]

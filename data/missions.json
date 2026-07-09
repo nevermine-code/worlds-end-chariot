@@ -1,0 +1,98 @@
+[
+    {
+    "id": 7,
+    "name": "Do Fishes Dream of Water Sheep?",
+    "status": "completed",
+    "date": "Monday, July 6, 2026 20:00",
+    "duration": "3-4 hours",
+    "players": "5-6",
+    "threat": "Normal",
+    "sender": "CONTACT",
+    "location": "CHRYSALIA",
+    "message": "== PLAYING MESSAGE FROM [CONTACT] ==\n\n\"A NEW CONTACT HAS ESTABLISHED LINK FROM CHRYSALIA, THE FLOODED CITY IN CYGNUS' GARDEN. PLEASE ATTEND TO THEIR NEEDS AS SOON AS POSSIBLE.\""
+   },
+    {
+    "id": 6,
+    "name": "Shadows of Tianzhou 2",
+    "status": "completed",
+    "date": "Sunday, July 5, 2026 20:00",
+    "duration": "3-4 hours",
+    "players": "5-6",
+    "threat": "Normal",
+    "sender": "JUN KANG",
+    "location": "TIANZHOU",
+    "message": "== PLAYING MESSAGE FROM [JUN KANG] ==\n\n\"Good Afternoon. This is Jun Kang, the District F12 Chief of Tianzhou Securities. Thank you for the help the other day.\n\nI tried to investigate the area you mentioned that the White Fangs operated in. I don't want to make excuses, but it seems that my face is too well known around these parts. I need your help once again in this.\n\nIt seems that the Hanja Royal Family is sending a representative to also find the root of the matter, but so far they have not been very communicative with me. Perhaps your experience will be different.\n\nThank you once again, and sorry for the trouble.\""
+   },
+    {
+    "id": 5,
+    "name": "White Cloud 2",
+    "status": "completed",
+    "date": "Monday, June 29, 2026 20:00",
+    "duration": "3-4 hours",
+    "players": "5",
+    "threat": "Elevated",
+    "sender": "ESURI KAMIMAE",
+    "location": "FORTUNA SHRINE",
+    "message": "== PLAYING MESSAGE FROM [CONTACT: ESURI KAMIMAE] ==\n\n\"Uuuu... Josephina is being so difficult! She is not eating the food I gave her... I want to take her for a walk, but I'm still a bit traumatized from her getting lost, you see? Since you all are very, very nice last time, maybe you can help me again?\""
+   },
+    {
+    "id": 4,
+    "name": "Help a Brother Out",
+    "status": "completed",
+    "date": "Sunday, June 28, 2026 20:00",
+    "duration": "3-4 hours",
+    "players": "5",
+    "threat": "Normal",
+    "sender": "JAMES SUZUKI",
+    "location": "CENTRAL PLAINS",
+    "message": "== PLAYING MESSAGE FROM [CONTACT: JAMES SUZUKI] ==\n\n\"YO YO YO JAMES SUZUKI HERE! I tried contacting your ElevenDragons guy, but for some reason I got directed to an AI, and the AI insisted me to just leave a message? Whatever. Remember about the deal we made about being your eye in Central Plains? Well, it's kinda hard being the eye of the region when there are some ASSHATS blockading my supply lines. Please, I can't deal with them! My boys are kinda weaponless! And lowkey they're kinda mogging me with their bikes so help me kick them off the road!\""
+   },
+    {
+    "id": 3,
+    "name": "White Cloud",
+    "status": "completed",
+    "date": "Sunday, June 21, 2026 20:00",
+    "duration": "3-4 hours",
+    "players": "5",
+    "threat": "Elevated",
+    "sender": "CONTACT",
+    "location": "EASTERN COAST",
+    "message": "== PLAYING MESSAGE FROM [CONTACT] ==\n\n\"A CONTACT WITHIN THE BORDER TERRITORIES OF EASTERN COAST AND CYGNUS' GARDEN HAS REQUESTED AID. THEIR BELOVED ANIMAL COMPANION HAS GONE MISSING. PLEASE ATTEND TO THEIR NEEDS AS SOON AS POSSIBLE.\""
+   },
+    {
+    "id": 2,
+    "name": "Shadows of Tianzhou",
+    "status": "completed",
+    "date": "Monday, June 22, 2026 20:00",
+    "duration": "3-4 hours",
+    "players": "5-6",
+    "threat": "Normal",
+    "sender": "THE CONDUCTOR",
+    "location": "TIANZHOU",
+    "message": "== PLAYING MESSAGE FROM [THE CONDUCTOR] ==\n\n\"The next client will be hailing from Tianzhou, the crown jewel city of ElevenDragons. They said that a series of disappearances has taken roots in one of the lower layers of the city.\n\nI wish to establish foothold within the region, so all available passengers please report to the Lounge immediately.\""
+  },
+    {
+    "id": 8,
+    "name": "RATS!",
+    "status": "incomplete",
+    "date": "Sunday, July 12, 2026 20:00",
+    "duration": "3-4 hours",
+    "players": "4-6",
+    "threat": "Normal",
+    "sender": "CONTACT",
+    "location": "ARCADIA",
+    "message": "== PLAYING MESSAGE FROM [CONTACT] WITHIN [LOCATION: ARCADIA] ==\n\n\"I hear it! I hear it! Sounds are coming under my floorboards! It's the Deep State! They're trying to silence me! Please help me!\""
+  },
+  {
+    "id": 9,
+    "name": "The Lost Archives",
+    "status": "incomplete",
+    "date": "Monday, July 13, 2026 20:00",
+    "duration": "3-4 hours",
+    "players": "4-6",
+    "threat": "Elevated",
+    "sender": "THE CONDUCTOR",
+    "location": "LUMINA DISTRICT · ARCADIA",
+    "message": "== PLAYING MESSAGE FROM [THE CONDUCTOR] ==\n\n\"While Arcanis Stellarae is known for their authority over the usage of Magia Arts, they also have academies around the planet dedicated to raise new generations of Tracers, mostly run by the members of Vega's Ensemble. One of such facilities are Primastella Academy, located within the Lumina District of Arcadia.\n\nI have a contact there. The librarians, to be specific. They host every piece of knowledge imaginable within their domain, The Grand Archives. I wish to have access to their repository, so please, go over there and relay my request.\""
+  }
+]
